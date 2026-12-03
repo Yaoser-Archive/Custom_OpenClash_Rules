@@ -66,11 +66,11 @@ class RoutingContractTests(unittest.TestCase):
             'ruleset=谷歌服务,[]IP-CIDR,8.8.4.4/32,no-resolve',
             'ruleset=谷歌服务,[]GEOIP,google,no-resolve',
         ] + ['ruleset=全球直连,[]DOMAIN,' + name + '.oribit.cn'
-             for name in ('sc', 'nj', 'cyber', 'cybercd2', 'dragon', 'dsh', 'convert')] + [
+             for name in ('sc', 'nj', 'cyber', 'cybercd2', 'dragon', 'mnoed3090', 't3', 'convert')] + [
             'ruleset=手动选择,[]DOMAIN-SUFFIX,oribit.cn',
         ]
         self.assertEqual(prefix[:len(expected_prefix)], expected_prefix)
-        self.assertEqual(len(prefix), 35)
+        self.assertEqual(len(prefix), 36)
         self.assertEqual(len(contract.expected_rules()), contract.EXPECTED_RULE_COUNT)
         self.assertIn('Custom_Direct_Domain.yaml', prefix[len(expected_prefix)])
 
@@ -105,15 +105,19 @@ class RoutingContractTests(unittest.TestCase):
         policy, names = converted_fixture()
         contract.validate_policy(policy, names)
         self.assertEqual(policy['rules'][8], 'DOMAIN,sc.oribit.cn,全球直连')
-        self.assertEqual(policy['rules'][14], 'DOMAIN,convert.oribit.cn,全球直连')
-        self.assertEqual(policy['rules'][15], 'DOMAIN-SUFFIX,oribit.cn,手动选择')
-        self.assertEqual(len(policy['rules']), 35)
+        self.assertEqual(policy['rules'][13:17], [
+            'DOMAIN,mnoed3090.oribit.cn,全球直连',
+            'DOMAIN,t3.oribit.cn,全球直连',
+            'DOMAIN,convert.oribit.cn,全球直连',
+            'DOMAIN-SUFFIX,oribit.cn,手动选择',
+        ])
+        self.assertEqual(len(policy['rules']), 36)
         for mutation in ('suffix', 'order', 'google-direct', 'google-dns-resolve'):
             bad = copy.deepcopy(policy)
             if mutation == 'suffix':
-                bad['rules'][14] = 'DOMAIN-SUFFIX,convert.oribit.cn,全球直连'
+                bad['rules'][15] = 'DOMAIN-SUFFIX,convert.oribit.cn,全球直连'
             elif mutation == 'order':
-                bad['rules'][14], bad['rules'][15] = bad['rules'][15], bad['rules'][14]
+                bad['rules'][15], bad['rules'][16] = bad['rules'][16], bad['rules'][15]
             elif mutation == 'google-direct':
                 next(g for g in bad['proxy-groups'] if g['name'] == '手动选择')['proxies'].append('全球直连')
             else:
