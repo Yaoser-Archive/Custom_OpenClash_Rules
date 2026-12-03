@@ -2,15 +2,15 @@
   "files": {
     "cfg/Custom_Clash_Lite.ini": {
       "behavior": "ini",
-      "sha256": "b493b4cc8cb202eb825d2bb604149e051ac6c1534700172a32500ed6f1a6aedb"
+      "sha256": "feabe3fc9eef4d5b915ee940e543ef286e3bd1d05a4eca7dc1bb715e38f751a1"
     },
     "rule/Custom_Direct_Classical_IP.yaml": {
       "behavior": "classical",
-      "sha256": "defa4d0f7802ab861fff02556ee4a5edbcb728c5de585b678bf56bcb79132fbe"
+      "sha256": "a31620c3a5f7e82a9389e525cad8a3d2506b5d6905af7e3a7e393d2265adf02d"
     },
     "rule/Custom_Direct_Domain.yaml": {
       "behavior": "domain",
-      "sha256": "fdf36a504d5ad21161ba32faec98a8422fd303245d52aad5e69c91c4da3beb46"
+      "sha256": "dd5b2604f9a2d69e962cd9d975c220a6d04cb246d5b15a997948f410fa9e51fc"
     },
     "rule/Custom_Port_Direct.yaml": {
       "behavior": "classical",
@@ -22,7 +22,7 @@
     },
     "rule/Custom_Proxy_Domain.yaml": {
       "behavior": "domain",
-      "sha256": "608cc5c2bc6523cebb5aa90b930e1f2361040febdbfd5674953a049e0aaef25d"
+      "sha256": "0d17925f7bb5d2531fae8974323351363e17da343befe866cab55d5affae7d0e"
     },
     "rule/Game_Download_CDN_Classical_IP.yaml": {
       "behavior": "classical",
@@ -39,7 +39,7 @@
   },
   "repository": "Yaoser-Archive/Custom_OpenClash_Rules",
   "schema_version": 1,
-  "source_sha": "c05619d4685e517150006f2e49c62d73a47070e9",
+  "source_sha": "89a80f94a599091ec450d19e933550b3c1fe0da9",
   "template": "cfg/Custom_Clash_Lite.ini",
-  "upstream_sha": "760e3c8b611ff59a0b62569c0e45fb1dd90a7d05"
+  "upstream_sha": "398f1d5f14824862e9bf8504e716193055aa2904"
 }
