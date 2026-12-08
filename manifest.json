@@ -2,7 +2,7 @@
   "files": {
     "cfg/Custom_Clash_Lite.ini": {
       "behavior": "ini",
-      "sha256": "aa0095a3c8ecb30ab56ed9f2394027faa84b87c4f81f979c469bc22b0ec181db"
+      "sha256": "272fb9f57275cb7c16425b631de0e44575b154f04d93a25a1bce0ad4a57db5cf"
     },
     "rule/Custom_Direct_Classical_IP.yaml": {
       "behavior": "classical",
@@ -10,7 +10,7 @@
     },
     "rule/Custom_Direct_Domain.yaml": {
       "behavior": "domain",
-      "sha256": "940b491793204a66dbe7262d2c346c86d6099ec71b75978a44224c3e1fc1d767"
+      "sha256": "9d932d4c4e106e6db7e8f90990fc92b7bd00f69eacccc0243e9e4e1701e69eee"
     },
     "rule/Custom_Port_Direct.yaml": {
       "behavior": "classical",
@@ -39,7 +39,7 @@
   },
   "repository": "Yaoser-Archive/Custom_OpenClash_Rules",
   "schema_version": 1,
-  "source_sha": "82530f7187228efc7fa16db5dd86d7b5c525bcb0",
+  "source_sha": "ddd246b29bb479cbbaca7641b81f1bef9f879bfa",
   "template": "cfg/Custom_Clash_Lite.ini",
-  "upstream_sha": "08d39c3a5854392a544a55fc615513d9aefef0f8"
+  "upstream_sha": "5ef63afc47cfa2c07d938b65121c9e57dac2f0fd"
 }
