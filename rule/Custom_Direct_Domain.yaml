@@ -1,7 +1,7 @@
 # Generated from rule/Custom_Direct.list
 # REPO: https://github.com/Aethersailor/Custom_OpenClash_Rules
 # SOURCE: https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/rule/Custom_Direct.list
-# TOTAL: 1540
+# TOTAL: 1542
 
 payload:
   - '+.00333118.com'
@@ -567,6 +567,7 @@ payload:
   - '+.hdcm00.com'
   - '+.heifeichixu.com'
   - '+.heiliao.com'
+  - '+.hellotalk.com'
   - '+.hexieark.com'
   - '+.hexiny.com'
   - '+.heysida.com'
@@ -1232,6 +1233,7 @@ payload:
   - '+.vv1865.com'
   - '+.vvhan.com'
   - '+.wallecube.com'
+  - '+.wanxinggames.com'
   - '+.wanzd.com'
   - '+.warmheart.top'
   - '+.wawo.cc'
