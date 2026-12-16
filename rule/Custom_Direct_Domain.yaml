@@ -1,7 +1,7 @@
 # Generated from rule/Custom_Direct.list
 # REPO: https://github.com/Aethersailor/Custom_OpenClash_Rules
 # SOURCE: https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/rule/Custom_Direct.list
-# TOTAL: 1542
+# TOTAL: 1545
 
 payload:
   - '+.00333118.com'
@@ -598,6 +598,7 @@ payload:
   - '+.hoyoget.com'
   - '+.hpr7e.top'
   - '+.hprtupgrade.com'
+  - '+.hqbsh.com'
   - '+.hrhgstock.com'
   - '+.hsbc.com.hk'
   - '+.hsdxdl.com'
@@ -625,6 +626,7 @@ payload:
   - '+.hwjianmo.com'
   - '+.hwwlyz.com'
   - '+.hwzuku.com'
+  - '+.hx0.store'
   - '+.hxzhyl.com'
   - '+.hybiome.com'
   - '+.hzhuanen.top'
@@ -652,6 +654,7 @@ payload:
   - '+.igpsport.com'
   - '+.ijdhend.com'
   - '+.ijingyi.com'
+  - '+.ikuns.top'
   - '+.ilucky.net'
   - '+.imacos.top'
   - '+.imhu.ink'
