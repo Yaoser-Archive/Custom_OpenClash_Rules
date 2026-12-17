@@ -70,9 +70,28 @@ class RoutingContractTests(unittest.TestCase):
             'ruleset=手动选择,[]DOMAIN-SUFFIX,oribit.cn',
             'ruleset=全球直连,[]DOMAIN-SUFFIX,oracle.com',
             'ruleset=全球直连,[]DOMAIN-SUFFIX,oraclecloud.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,oracleinfinity.io',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,oracleimg.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,oraclecloudapps.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,oraclevcn.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,oracle',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,oraclefoundation.org',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,ateam-oracle.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,java',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,java.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,java.net',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,sun.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,virtualbox.org',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,custhelp.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,bronto.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,covid19rx.org',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,covid19-rx.org',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,addthis.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,addthiscdn.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,addthisedge.com',
         ]
         self.assertEqual(prefix[:len(expected_prefix)], expected_prefix)
-        self.assertEqual(len(prefix), 38)
+        self.assertEqual(len(prefix), 57)
         self.assertEqual(len(contract.expected_rules()), contract.EXPECTED_RULE_COUNT)
         self.assertIn('Custom_Direct_Domain.yaml', prefix[len(expected_prefix)])
 
@@ -115,7 +134,7 @@ class RoutingContractTests(unittest.TestCase):
         ])
         self.assertEqual(policy['rules'][17:19], ['DOMAIN-SUFFIX,oracle.com,全球直连',
                                                   'DOMAIN-SUFFIX,oraclecloud.com,全球直连'])
-        self.assertEqual(len(policy['rules']), 38)
+        self.assertEqual(len(policy['rules']), 57)
         for mutation in ('suffix', 'order', 'google-direct', 'google-dns-resolve'):
             bad = copy.deepcopy(policy)
             if mutation == 'suffix':

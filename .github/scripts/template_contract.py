@@ -40,8 +40,16 @@ GOOGLE_DNS_SERVERS = ['https://8.8.8.8/dns-query', 'https://8.8.4.4/dns-query']
 GOOGLE_DNS_KEYS = ['geosite:google-cn', 'geosite:googlefcm', 'geosite:google']
 ORIBIT_DIRECT_HOSTS = tuple(name + '.oribit.cn' for name in
                             ('sc', 'nj', 'cyber', 'cybercd2', 'dragon', 'mnoed3090', 't3', 'convert'))
-EXPECTED_RULE_COUNT = 38
-CONTRACT_VERSION = 'lite-google-oribit-oracle-38-v1'
+ORACLE_DOMAINS = (
+    'oracle.com', 'oraclecloud.com', 'oracleinfinity.io', 'oracleimg.com',
+    'oraclecloudapps.com', 'oraclevcn.com', 'oracle', 'oraclefoundation.org',
+    'ateam-oracle.com', 'java', 'java.com', 'java.net',
+    'sun.com', 'virtualbox.org', 'custhelp.com', 'bronto.com',
+    'covid19rx.org', 'covid19-rx.org', 'addthis.com', 'addthiscdn.com',
+    'addthisedge.com',
+)
+EXPECTED_RULE_COUNT = 57
+CONTRACT_VERSION = 'lite-google-oribit-oracle-57-v1'
 SHA = re.compile(r'^[0-9a-f]{40}$')
 DIGEST = re.compile(r'^[0-9a-f]{64}$')
 
@@ -194,8 +202,7 @@ def expected_rules():
         ('谷歌服务', 'GEOIP,google,no-resolve'),
     ] + [(direct, 'DOMAIN,' + host) for host in ORIBIT_DIRECT_HOSTS] + [
         (proxy, 'DOMAIN-SUFFIX,oribit.cn'),
-        (direct, 'DOMAIN-SUFFIX,oracle.com'),
-        (direct, 'DOMAIN-SUFFIX,oraclecloud.com'),
+    ] + [(direct, 'DOMAIN-SUFFIX,' + domain) for domain in ORACLE_DOMAINS] + [
         (direct, 'Custom_Direct_Domain.yaml'), (direct, 'Custom_Direct_Classical_IP.yaml'),
         (proxy, 'Custom_Proxy_Domain.yaml'), (proxy, 'Custom_Proxy_Classical_IP.yaml'),
         (direct, 'GEOSITE,category-games@cn'),
