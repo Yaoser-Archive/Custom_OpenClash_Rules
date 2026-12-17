@@ -68,9 +68,11 @@ class RoutingContractTests(unittest.TestCase):
         ] + ['ruleset=全球直连,[]DOMAIN,' + name + '.oribit.cn'
              for name in ('sc', 'nj', 'cyber', 'cybercd2', 'dragon', 'mnoed3090', 't3', 'convert')] + [
             'ruleset=手动选择,[]DOMAIN-SUFFIX,oribit.cn',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,oracle.com',
+            'ruleset=全球直连,[]DOMAIN-SUFFIX,oraclecloud.com',
         ]
         self.assertEqual(prefix[:len(expected_prefix)], expected_prefix)
-        self.assertEqual(len(prefix), 36)
+        self.assertEqual(len(prefix), 38)
         self.assertEqual(len(contract.expected_rules()), contract.EXPECTED_RULE_COUNT)
         self.assertIn('Custom_Direct_Domain.yaml', prefix[len(expected_prefix)])
 
@@ -111,7 +113,9 @@ class RoutingContractTests(unittest.TestCase):
             'DOMAIN,convert.oribit.cn,全球直连',
             'DOMAIN-SUFFIX,oribit.cn,手动选择',
         ])
-        self.assertEqual(len(policy['rules']), 36)
+        self.assertEqual(policy['rules'][17:19], ['DOMAIN-SUFFIX,oracle.com,全球直连',
+                                                  'DOMAIN-SUFFIX,oraclecloud.com,全球直连'])
+        self.assertEqual(len(policy['rules']), 38)
         for mutation in ('suffix', 'order', 'google-direct', 'google-dns-resolve'):
             bad = copy.deepcopy(policy)
             if mutation == 'suffix':
