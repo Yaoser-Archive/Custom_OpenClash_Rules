@@ -39,7 +39,7 @@
   },
   "repository": "Yaoser-Archive/Custom_OpenClash_Rules",
   "schema_version": 1,
-  "source_sha": "3b319fbe97732249184999c2aea47d0d1cc8ba01",
+  "source_sha": "9c5a28bff0bf7aaf029414fed41e1a8136cce9d7",
   "template": "cfg/Custom_Clash_Lite.ini",
   "upstream_sha": "5d928870703a61e0d90ba035b3a3606fba653530"
 }
