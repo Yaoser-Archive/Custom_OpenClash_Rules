@@ -39,7 +39,8 @@ MAX_BYTES = 1024 * 1024
 GOOGLE_DNS_SERVERS = ['https://8.8.8.8/dns-query', 'https://8.8.4.4/dns-query']
 GOOGLE_DNS_KEYS = ['geosite:google-cn', 'geosite:googlefcm', 'geosite:google']
 ORIBIT_DIRECT_HOSTS = tuple(name + '.oribit.cn' for name in
-                            ('sc', 'nj', 'cyber', 'cybercd2', 'dragon', 'mnoed3090', 't3', 'convert'))
+                            ('sc', 'nj', 'cyber', 'cybercd2', 'dragon', 'mnoed3090', 't3', 'convert',
+                             'tokyot3', 'clouddrive', 'mnoed4090', 'mnoed5090', 'sunshine'))
 ORACLE_DOMAINS = (
     'oracle.com', 'oraclecloud.com', 'oracleinfinity.io', 'oracleimg.com',
     'oraclecloudapps.com', 'oraclevcn.com', 'oracle', 'oraclefoundation.org',
@@ -48,8 +49,8 @@ ORACLE_DOMAINS = (
     'covid19rx.org', 'covid19-rx.org', 'addthis.com', 'addthiscdn.com',
     'addthisedge.com',
 )
-EXPECTED_RULE_COUNT = 57
-CONTRACT_VERSION = 'lite-google-oribit-oracle-57-v1'
+EXPECTED_RULE_COUNT = 62
+CONTRACT_VERSION = 'lite-google-oribit-oracle-62-v1'
 SHA = re.compile(r'^[0-9a-f]{40}$')
 DIGEST = re.compile(r'^[0-9a-f]{64}$')
 
