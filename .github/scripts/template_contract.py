@@ -363,6 +363,10 @@ def validate_policy(value, names, revision=None):
     for name in groups:
         visit(name, set())
     validate_no_direct_routes({name: group['proxies'] for name, group in groups.items()})
+    validate_routing(value, revision)
+
+
+def validate_routing(value, revision=None):
     providers = value.get('rule-providers')
     if not isinstance(providers, dict) or len(providers) != len(RULES):
         raise ValueError('rule providers changed')

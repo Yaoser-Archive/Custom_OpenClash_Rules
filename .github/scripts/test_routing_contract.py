@@ -123,6 +123,14 @@ class RoutingContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'cyclic'):
             contract.validate_no_direct_routes(groups)
 
+    def test_routing_only_contract_for_private_subscription(self):
+        policy, _ = converted_fixture()
+        routing = {k: policy[k] for k in ('rules', 'rule-providers')}
+        contract.validate_routing(routing)
+        routing['rules'].remove('DOMAIN,tokyot3.oribit.cn,全球直连')
+        with self.assertRaises(ValueError):
+            contract.validate_routing(routing)
+
     def test_converter_contract_rejects_broadened_exceptions_and_mixed_order(self):
         policy, names = converted_fixture()
         contract.validate_policy(policy, names)
