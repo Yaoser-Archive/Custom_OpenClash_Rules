@@ -1,7 +1,7 @@
 # Generated from rule/Custom_Direct.list
 # REPO: https://github.com/Aethersailor/Custom_OpenClash_Rules
 # SOURCE: https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/rule/Custom_Direct.list
-# TOTAL: 1568
+# TOTAL: 1574
 
 payload:
   - '+.00333118.com'
@@ -190,6 +190,7 @@ payload:
   - '+.arena-cn.com'
   - '+.argotunnel.com'
   - '+.argslink.com'
+  - '+.arkdream.top'
   - '+.armvm.com'
   - '+.aroychmdcl.cc'
   - '+.asgardion.space'
@@ -439,6 +440,7 @@ payload:
   - '+.fjdejing.com'
   - '+.fjpit.com'
   - '+.flingtrainer.com'
+  - '+.flova.tv'
   - '+.fm-vip.com'
   - '+.fnspeed.net'
   - '+.fofuai.com'
@@ -693,6 +695,7 @@ payload:
   - '+.itptg.com'
   - '+.itui.cc'
   - '+.iya365.com'
+  - '+.izatcloud.net'
   - '+.jahwaec.com'
   - '+.jbsy20riz9.com'
   - '+.jduoduo.com'
@@ -1001,6 +1004,7 @@ payload:
   - '+.qdgsny.com'
   - '+.qianfan.app'
   - '+.qiankunshopping.com'
+  - '+.qianliu.com'
   - '+.qianuni.com'
   - '+.qianxuecloud.com'
   - '+.qianxueyunke.com'
@@ -1139,6 +1143,7 @@ payload:
   - '+.sxjd.ink'
   - '+.sxjiabeide.com'
   - '+.sxjkj22.top'
+  - '+.sxjx.fun'
   - '+.sxlljm.com'
   - '+.sxstczx.com'
   - '+.sy1.top'
@@ -1323,6 +1328,7 @@ payload:
   - '+.xiaochuanyun.com'
   - '+.xiaodingfang.com'
   - '+.xiaokuai.com'
+  - '+.xiaokuaicdn.com'
   - '+.xiaolikj.online'
   - '+.xiaomaicn.com'
   - '+.xiaoxia.vip'
