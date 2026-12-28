@@ -67,7 +67,7 @@ class RoutingContractTests(unittest.TestCase):
             'ruleset=谷歌服务,[]GEOIP,google,no-resolve',
         ] + ['ruleset=全球直连,[]DOMAIN,' + name + '.oribit.cn'
              for name in ('sc', 'nj', 'cyber', 'cybercd2', 'dragon', 'mnoed3090', 't3', 'convert',
-                          'tokyot3', 'clouddrive', 'mnoed4090', 'mnoed5090', 'sunshine')] + [
+                          'tokyot3', 'mnoed4090', 'mnoed5090', 'sunshine')] + [
             'ruleset=手动选择,[]DOMAIN-SUFFIX,oribit.cn',
             'ruleset=全球直连,[]DOMAIN-SUFFIX,oracle.com',
             'ruleset=全球直连,[]DOMAIN-SUFFIX,oraclecloud.com',
@@ -92,7 +92,7 @@ class RoutingContractTests(unittest.TestCase):
             'ruleset=全球直连,[]DOMAIN-SUFFIX,addthisedge.com',
         ]
         self.assertEqual(prefix[:len(expected_prefix)], expected_prefix)
-        self.assertEqual(len(prefix), 62)
+        self.assertEqual(len(prefix), 61)
         self.assertEqual(len(contract.expected_rules()), contract.EXPECTED_RULE_COUNT)
         self.assertIn('Custom_Direct_Domain.yaml', prefix[len(expected_prefix)])
 
@@ -135,26 +135,27 @@ class RoutingContractTests(unittest.TestCase):
         policy, names = converted_fixture()
         contract.validate_policy(policy, names)
         self.assertEqual(policy['rules'][8], 'DOMAIN,sc.oribit.cn,全球直连')
-        self.assertEqual(policy['rules'][13:22], [
+        self.assertEqual(policy['rules'][13:21], [
             'DOMAIN,mnoed3090.oribit.cn,全球直连',
             'DOMAIN,t3.oribit.cn,全球直连',
             'DOMAIN,convert.oribit.cn,全球直连',
             'DOMAIN,tokyot3.oribit.cn,全球直连',
-            'DOMAIN,clouddrive.oribit.cn,全球直连',
             'DOMAIN,mnoed4090.oribit.cn,全球直连',
             'DOMAIN,mnoed5090.oribit.cn,全球直连',
             'DOMAIN,sunshine.oribit.cn,全球直连',
             'DOMAIN-SUFFIX,oribit.cn,手动选择',
         ])
-        self.assertEqual(policy['rules'][22:24], ['DOMAIN-SUFFIX,oracle.com,全球直连',
+        self.assertEqual(policy['rules'][21:23], ['DOMAIN-SUFFIX,oracle.com,全球直连',
                                                   'DOMAIN-SUFFIX,oraclecloud.com,全球直连'])
-        self.assertEqual(len(policy['rules']), 62)
-        for mutation in ('suffix', 'order', 'google-direct', 'google-dns-resolve'):
+        self.assertEqual(len(policy['rules']), 61)
+        for mutation in ('clouddrive-direct', 'suffix', 'order', 'google-direct', 'google-dns-resolve'):
             bad = copy.deepcopy(policy)
-            if mutation == 'suffix':
+            if mutation == 'clouddrive-direct':
+                bad['rules'][17] = 'DOMAIN,clouddrive.oribit.cn,全球直连'
+            elif mutation == 'suffix':
                 bad['rules'][15] = 'DOMAIN-SUFFIX,convert.oribit.cn,全球直连'
             elif mutation == 'order':
-                bad['rules'][15], bad['rules'][21] = bad['rules'][21], bad['rules'][15]
+                bad['rules'][15], bad['rules'][20] = bad['rules'][20], bad['rules'][15]
             elif mutation == 'google-direct':
                 next(g for g in bad['proxy-groups'] if g['name'] == '手动选择')['proxies'].append('全球直连')
             else:
